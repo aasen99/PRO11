@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Trophy, Users, Calendar, ExternalLink, Info, Banknote } from 'lucide-react'
+import { Trophy, Users, Calendar, ExternalLink, Info, Banknote, Snowflake } from 'lucide-react'
 import { fetchTournaments } from '../lib/tournaments'
 import Header from '@/components/Header'
 import { PrizePoolText } from '@/components/PrizePoolText'
@@ -139,7 +139,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <main className="container mx-auto px-4 pt-16 sm:pt-20 pb-12 flex flex-col items-center w-full max-w-full overflow-x-hidden">
 
-        {/* Next Tournament Card or No Tournaments Message */}
+        {/* Next Tournament Card */}
         {isLoading ? (
           <TournamentCardSkeleton />
         ) : nextTournament ? (
@@ -257,35 +257,38 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        ) : (
-          <div className="pro11-card p-8 mb-12 mt-2 w-full max-w-4xl text-center">
-            <div className="flex flex-col items-center justify-center gap-6">
-              <Trophy className="w-16 h-16 text-slate-400" />
-              <h3 className="text-2xl font-bold text-white mb-2">
-                {isEnglish ? 'No upcoming tournaments' : 'Ingen kommende turneringer'}
-              </h3>
-              <p className="text-slate-300 max-w-2xl">
-                {isEnglish
-                  ? 'There are currently no upcoming tournaments. Check back later or follow our Discord for updates.'
-                  : 'Det er for øyeblikket ingen kommende turneringer. Sjekk tilbake senere eller følg med på vår Discord for oppdateringer.'}
-              </p>
-              <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-center">
-                <Link href="/tournaments" className="pro11-button text-lg px-6 py-3 inline-flex items-center justify-center">
-                  {isEnglish ? 'See all tournaments' : 'Se alle turneringer'}
-                </Link>
-                <a 
-                  href="https://discord.gg/Es8UAkax8H" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="pro11-button-secondary text-lg px-6 py-3 inline-flex items-center justify-center space-x-2"
-                >
-                  <span>{isEnglish ? 'Join Discord' : 'Bli med på Discord'}</span>
-                  <ExternalLink className="w-4 h-4 flex-shrink-0" />
-                </a>
-              </div>
-            </div>
+        ) : null}
+
+        {/* Christmas tournament teaser */}
+        <section aria-labelledby="christmas-cup-title" className="pro11-card relative isolate overflow-hidden p-6 sm:p-10 mb-12 mt-2 w-full max-w-4xl text-center">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-emerald-900/40 via-slate-900/60 to-red-950/40" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden text-slate-200/15">
+            <Snowflake className="absolute -left-4 top-4 w-24 h-24 rotate-12" />
+            <Snowflake className="absolute -right-5 bottom-2 w-32 h-32 -rotate-12" />
+            <Snowflake className="absolute right-12 top-5 w-8 h-8" />
+            <Snowflake className="absolute left-14 bottom-6 w-8 h-8" />
           </div>
-        )}
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-950/70 px-4 py-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-emerald-200">
+            <Snowflake aria-hidden="true" className="w-4 h-4" />
+            {isEnglish ? 'Coming soon' : 'Kommer snart'}
+          </div>
+          <Trophy aria-hidden="true" className="mx-auto mt-6 mb-4 w-12 h-12 sm:w-16 sm:h-16 text-yellow-300" />
+          <h2 id="christmas-cup-title" className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            {isEnglish ? 'PRO11 Christmas Cup' : 'PRO11 Julecup'}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg text-slate-200">
+            {isEnglish ? 'Gather your squad for some festive Pro Clubs football. More details and registration information coming soon.' : 'Samle laget til Pro Clubs-fotball i julestemning. Mer informasjon om turneringen og påmelding kommer snart.'}
+          </p>
+          <div className="mt-6 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
+            <a href="https://discord.gg/Es8UAkax8H" target="_blank" rel="noopener noreferrer" className="pro11-button text-base px-6 py-3 inline-flex items-center justify-center gap-2">
+              {isEnglish ? 'Follow updates on Discord' : 'Følg med på Discord'}
+              <ExternalLink aria-hidden="true" className="w-4 h-4 shrink-0" />
+            </a>
+            <Link href="/tournaments" className="pro11-button-secondary text-base px-6 py-3 inline-flex items-center justify-center">
+              {isEnglish ? 'See all tournaments' : 'Se alle turneringer'}
+            </Link>
+          </div>
+        </section>
 
         {/* About PRO11 */}
         <div className="pro11-card p-8 mb-12 w-full max-w-4xl mx-auto flex flex-col items-center">
