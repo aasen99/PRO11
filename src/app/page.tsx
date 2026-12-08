@@ -51,9 +51,11 @@ export default function HomePage() {
     const loadTournaments = async () => {
       try {
         const tournaments = await fetchTournaments()
-        // Find first open or ongoing tournament (prioritize open)
-        const openTournament = tournaments.find(t => t.status === 'open')
-        const ongoingTournament = tournaments.find(t => t.status === 'ongoing')
+        // Keep the October 2026 FC27 event in the tournament overview, not the homepage hero.
+        const featuredTournaments = tournaments.filter(t => !(t.title.trim().toLowerCase() === 'pro11 - fc27' && t.date === '2. oktober 2026'))
+        // Find first open or ongoing featured tournament (prioritize open)
+        const openTournament = featuredTournaments.find(t => t.status === 'open')
+        const ongoingTournament = featuredTournaments.find(t => t.status === 'ongoing')
         setNextTournament(openTournament || ongoingTournament || null)
       } catch (error) {
         console.error('Error loading tournaments:', error)
